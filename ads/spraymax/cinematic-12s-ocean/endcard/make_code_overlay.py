@@ -18,7 +18,7 @@ Writes, in this folder, for 1080x1920 and 4K:
   endcard-code-NARU10-black-<size>.png      the final lockup on black
   endcard-code-NARU10-alpha-<size>.png      the final lockup on transparency
 
-  python3 ads/spraymax/cinematic-12s-ocean/endcard/make_code_overlay.py [--preview <frame.png> <out.jpg>]
+  python3 ads/spraymax/cinematic-12s-ocean/endcard/make_code_overlay.py [--one-line] [--preview <frame.png> <out.jpg>]
 """
 import subprocess
 import sys
@@ -53,11 +53,26 @@ def spaced(d, xy_center, text, font, gap, fill, alpha):
         x += w + gap
 
 
+ONE_LINE = "--one-line" in sys.argv
+LINE, LINE_SIZE = "USE CODE NARU10 FOR 10% OFF", 44
+
+
+def line_layer(sc):
+    """The single line as an RGBA layer (one-line mode, Narayan 4 Dec: "without spraymax just one line")."""
+    f = build_animatic.font(int(LINE_SIZE * sc))
+    tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    gap = 0.35 * tmp.textlength(" ", font=f)
+    w = int(sum(tmp.textlength(c, font=f) for c in LINE) + gap * (len(LINE) - 1)) + 4
+    lay = Image.new("RGBA", (w, int(LINE_SIZE * sc * 1.4)), (0, 0, 0, 0))
+    spaced(ImageDraw.Draw(lay), (w / 2, 0), LINE, f, gap, URL_FILL, 255)
+    return lay
+
+
 def frame(t, sc):
     """The lockup at time t, as RGBA, at scale sc (1 = 1080x1920)."""
     W, H = int(1080 * sc), int(1920 * sc)
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    logo = build_animatic.white_logo(int(LOGO_W * sc))
+    logo = line_layer(sc) if ONE_LINE else build_animatic.white_logo(int(LOGO_W * sc))
     # logo: blur -> sharp, drift up, settle in scale
     e = ease(t, 0.15, 0.90)
     if e > 0:
@@ -75,6 +90,8 @@ def frame(t, sc):
         cx = W / 2
         cy = (LOGO_Y + logo.height / sc / 2 + 16 * (1 - e)) * sc
         img.alpha_composite(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)))
+    if ONE_LINE:
+        return img
     d = ImageDraw.Draw(img)
     tag_y = LOGO_Y + logo.height / sc + TAG_GAP
     e2 = ease(t, 0.55, 1.30)
@@ -128,14 +145,14 @@ def main():
             b = Image.new("RGBA", (W, H), (0, 0, 0, 255))
             b.alpha_composite(fr)
             black.append(b.convert("RGB").tobytes())
-        encode(HERE / f"endcard-code-NARU10-black-{tag}.mp4", W, H, black)
+        encode(HERE / f"endcard-code-NARU10{'-oneline' if ONE_LINE else ''}-black-{tag}.mp4", W, H, black)
         if tag == "1080x1920":
-            encode(HERE / f"endcard-code-NARU10-alpha-{tag}.mov", W, H, [fr.tobytes() for fr in rgba], alpha=True)
-        rgba[-1].save(HERE / f"endcard-code-NARU10-alpha-{tag}.png")
-        Image.open(HERE / f"endcard-code-NARU10-alpha-{tag}.png")
+            encode(HERE / f"endcard-code-NARU10{'-oneline' if ONE_LINE else ''}-alpha-{tag}.mov", W, H, [fr.tobytes() for fr in rgba], alpha=True)
+        rgba[-1].save(HERE / f"endcard-code-NARU10{'-oneline' if ONE_LINE else ''}-alpha-{tag}.png")
+        Image.open(HERE / f"endcard-code-NARU10{'-oneline' if ONE_LINE else ''}-alpha-{tag}.png")
         last = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         last.alpha_composite(rgba[-1])
-        last.convert("RGB").save(HERE / f"endcard-code-NARU10-black-{tag}.png")
+        last.convert("RGB").save(HERE / f"endcard-code-NARU10{'-oneline' if ONE_LINE else ''}-black-{tag}.png")
         print("wrote", tag)
 
 

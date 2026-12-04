@@ -346,7 +346,7 @@ flowchart LR
 ## ads/spraymax/cinematic-12s-ocean/endcard
 - `make_code_overlay.py`: Discount-code version of the end-card overlay (Narayan, 4 Dec: "Give animation like this but text use code
 - `make_endcard_overlay.py`: The ocean ad's end-card lockup as standalone, animated overlays (Narayan: "Give the overlay with black screen",
-- media: 2 .mov, 4 .mp4, 8 .png
+- media: 3 .mov, 6 .mp4, 12 .png
 
 ## ads/spraymax/cinematic-12s-ocean/refs-seedance
 - media: 2 .jpg
