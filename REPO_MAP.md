@@ -90,6 +90,12 @@ flowchart LR
 ## ads/misfits/clients/avrana/demo-game-cutscene/takes
 - media: 3 .mp4
 
+## ads/misfits/clients/avrana/motion
+- `url_popup.py`: End-of-ad overlay for Avrana: a black pill pops in with the AV monogram, then stretches open to reveal the URL,
+
+## ads/misfits/clients/avrana/motion/out
+- media: 2 .mov, 3 .mp4
+
 ## ads/misfits/clients/avrana/product-images
 - media: 1 .png
 
@@ -277,6 +283,12 @@ flowchart LR
 ## ads/spraymax/3d-test
 - media: 1 .jpg, 1 .mp4
 
+## ads/spraymax/batman-edit
+- `cut.py`: Spraymax cinematic edit on the 'Why do we fall' audio, using only the shots from the K2 edit (taken from the
+- `cut_beats.py`: Beat-synced recreation of Narayan's 'why do we fall, sir?' edit (lv_0_20261120075217), carried on to "Never.".
+- `prompt-seedance-20s-fall-rise.md`: Images 1 to 4 are real phone photos of the real Spraymax bottle (front, side, back, pump close-up) on a patter
+- `prompt-seedance-20s-longcoat-closeups.md`: Images 1 to 4 are real phone photos of the real Spraymax bottle (front, side, back, pump close-up) on a patter
+
 ## ads/spraymax/bro-carrying
 - `assemble.py`: Spraymax "What's bro carrying": cut the reel on the reference's beat grid (30 fps, 1080x1920, 11.93 s).
 - `snap_caption.py`: Snapchat-style caption overlay: a full-width translucent black bar with white text, emoji in colour.
@@ -332,8 +344,9 @@ flowchart LR
 - media: 4 .mp4; deliverables: `spraymax-ocean-12s-4k.mp4`, `spraymax-ocean-12s-endcard-4k.mp4`, `spraymax-ocean-12s-endcard.mp4`, `spraymax-ocean-12s.mp4`
 
 ## ads/spraymax/cinematic-12s-ocean/endcard
+- `make_code_overlay.py`: Discount-code version of the end-card overlay (Narayan, 4 Dec: "Give animation like this but text use code
 - `make_endcard_overlay.py`: The ocean ad's end-card lockup as standalone, animated overlays (Narayan: "Give the overlay with black screen",
-- media: 1 .mov, 2 .mp4, 4 .png
+- media: 2 .mov, 4 .mp4, 8 .png
 
 ## ads/spraymax/cinematic-12s-ocean/refs-seedance
 - media: 2 .jpg
@@ -352,6 +365,9 @@ flowchart LR
 
 ## ads/spraymax/combo-packs/video
 - media: 7 .mp4
+
+## ads/spraymax/edits
+- `fire_shadow.py`: Relight the fire-behind shot: the fire is behind him, so his face should fall into shadow and the smoky
 
 ## ads/spraymax/himalayan-launch
 - `meta.md`: ---
@@ -439,6 +455,15 @@ flowchart LR
 
 ## ads/spraymax/k2-film/3d
 - media: 3 .mp4
+
+## ads/spraymax/mog-intro
+- `prompt-seedance-5s.md`: Images 1 to 5 are real photographs of the Spraymax bottle from different angles. Use them only for the bottle'
+
+## ads/spraymax/mog-intro/captions
+- media: 14 .png
+
+## ads/spraymax/mog-intro/refs
+- media: 18 .jpg
 
 ## ads/spraymax/sea-15s
 - `motion-1.md`: Real slow-motion surf footage, shot at 120fps and played back at 24fps. The wave keeps pitching forward: the t
